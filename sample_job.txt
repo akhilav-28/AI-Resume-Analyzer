@@ -1,0 +1,10 @@
+Python Developer
+
+Requirements:
+- Strong knowledge of Python and SQL.
+- Knowledge of Machine Learning.
+- Bachelor's degree in Computer Science.
+- 1+ years of experience.
+
+Preferred:
+- Experience with FastAPI and Docker.

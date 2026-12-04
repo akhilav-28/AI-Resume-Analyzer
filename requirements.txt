@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+streamlit
+pymupdf
+spacy
+sentence-transformers
+google-genai
+python-dotenv
+sqlalchemy
+psycopg[binary]
+python-multipart
+pydantic
