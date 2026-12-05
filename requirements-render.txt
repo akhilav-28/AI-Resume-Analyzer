@@ -1,0 +1,14 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+fastapi
+uvicorn[standard]
+pymupdf
+spacy
+torch
+sentence-transformers
+google-genai
+python-dotenv
+sqlalchemy
+psycopg[binary]
+python-multipart
+pydantic

@@ -2,8 +2,17 @@ from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 
 
-# Load the semantic model
-semantic_model = SentenceTransformer("all-MiniLM-L6-v2")
+# Load the semantic model only when required
+semantic_model = None
+
+
+def get_semantic_model():
+    global semantic_model
+
+    if semantic_model is None:
+        semantic_model = SentenceTransformer("all-MiniLM-L6-v2")
+
+    return semantic_model
 
 
 # Standardize common skill abbreviations
@@ -30,9 +39,6 @@ def calculate_semantic_similarity(
     threshold: float = 0.75
 ) -> dict:
 
-    resume_normalized = [normalize_skill(s) for s in resume_skills]
-    job_normalized = [normalize_skill(s) for s in job_skills]
-
     if not resume_skills or not job_skills:
         return {
             "matched_skills": [],
@@ -40,8 +46,13 @@ def calculate_semantic_similarity(
             "unmatched_job_skills": job_skills
         }
 
-    resume_embeddings = semantic_model.encode(resume_normalized)
-    job_embeddings = semantic_model.encode(job_normalized)
+    resume_normalized = [normalize_skill(s) for s in resume_skills]
+    job_normalized = [normalize_skill(s) for s in job_skills]
+
+    model = get_semantic_model()
+
+    resume_embeddings = model.encode(resume_normalized)
+    job_embeddings = model.encode(job_normalized)
 
     similarity_matrix = cosine_similarity(
         resume_embeddings,
@@ -54,7 +65,6 @@ def calculate_semantic_similarity(
     for i in range(len(resume_skills)):
         for j in range(len(job_skills)):
             score = float(similarity_matrix[i][j])
-
             candidates.append((score, i, j))
 
     # Highest similarity pairs are considered first
